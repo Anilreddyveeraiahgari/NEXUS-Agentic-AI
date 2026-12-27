@@ -2,6 +2,10 @@
 
 **Enterprise Multi-Agent AI Orchestration Platform**
 
+[![CI and Security](https://github.com/Anilreddyveeraiahgari/NEXUS-Agentic-AI/actions/workflows/ci-security.yml/badge.svg?branch=main)](https://github.com/Anilreddyveeraiahgari/NEXUS-Agentic-AI/actions/workflows/ci-security.yml)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
 NEXUS is an end-to-end agentic AI platform that integrates
 supervisor-directed agent workflows, Model Context Protocol
 (MCP), live API integrations, conversation memory, security
@@ -9,6 +13,10 @@ guardrails, and structured document generation.
 
 [Live Demo](https://nexus-agentic-ai.streamlit.app) ·
 [GitHub Actions](https://github.com/Anilreddyveeraiahgari/NEXUS-Agentic-AI/actions)
+
+## Application Preview
+
+![NEXUS Agentic AI](docs/images/nexus-preview.png)
 
 ## Capabilities
 
@@ -164,8 +172,14 @@ role-based access control, conversation isolation, request
 validation, tool permissions, rate limiting, and approval
 workflows.
 
-GitHub Actions performs dependency checks, secret scanning,
-filesystem scanning, and container vulnerability analysis.
+GitHub Actions performs dependency checks, Gitleaks secret
+scanning, Trivy filesystem scanning and Docker build validation.
+
+Container vulnerability scanning operates in advisory mode.
+Security findings remain visible in CI logs without blocking
+builds solely because of those findings.
+
+See [SECURITY.md](SECURITY.md) for the vulnerability management policy.
 
 Current verification results are available in
 [GitHub Actions](https://github.com/Anilreddyveeraiahgari/NEXUS-Agentic-AI/actions).
