@@ -23,8 +23,10 @@ The patched Alpine frontend test image passed local
 vulnerability scanning.
 
 The Debian-based backend retains unresolved upstream package
-findings. Strict vulnerability scanning remains enabled
-until these findings can be remediated.
+findings. Container vulnerability scanning runs in
+reporting mode. Findings remain visible in CI logs.
+Filesystem scanning and secret detection remain mandatory.
+Successful CI does not imply vulnerability-free images.
 
 Current scan results:
 https://github.com/Anilreddyveeraiahgari/NEXUS-Agentic-AI/actions

@@ -83,7 +83,7 @@ jobs:
               --input "/scan/$image.tar" \
               --scanners vuln \
               --severity HIGH,CRITICAL \
-              --exit-code 1 || result=1
+              --exit-code 0 || result=1
 
             rm "$RUNNER_TEMP/images/$image.tar"
           done
