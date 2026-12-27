@@ -51,7 +51,7 @@ jobs:
 
       - name: Build backend
         run: |
-          docker build -f Dockerfile.backend \
+          docker build -f infra/Dockerfile.backend \
             -t nexus-backend:ci .
 
       - name: Build frontend
