@@ -51,12 +51,12 @@ jobs:
 
       - name: Build backend
         run: |
-          docker build -f infra/Dockerfile.backend \
+          docker build --pull --no-cache -f infra/Dockerfile.backend \
             -t nexus-backend:ci .
 
       - name: Build frontend
         run: |
-          docker build -f infra/Dockerfile.frontend \
+          docker build --pull --no-cache -f infra/Dockerfile.frontend \
             -t nexus-frontend:ci .
 
       - name: Check Python dependencies
