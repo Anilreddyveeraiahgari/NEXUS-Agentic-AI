@@ -160,7 +160,7 @@ with st.sidebar:
         st.error("Backend unavailable")
 
     st.divider()
-    st.caption("Model: Qwen3:4b")
+    st.caption("Providers: Ollama / Groq")
     st.caption("LangGraph + MCP")
     st.caption("NEXUS v0.1.0")
 
@@ -175,8 +175,8 @@ if page == "AI Chat":
     a, b, c = st.columns(3)
 
     a.metric("Specialized Agents", 3)
-    b.metric("MCP Tools", 3)
-    c.metric("AI Inference", "Local")
+    b.metric("MCP Tools", 8)
+    c.metric("LLM Providers", 2)
 
     st.divider()
 
@@ -263,7 +263,7 @@ if page == "AI Chat":
 
             except httpx.HTTPError:
                 st.error(
-                    "Request failed. Check FastAPI and Ollama."
+                    "Request failed. Check the backend and LLM provider."
                 )
 
 
@@ -340,7 +340,7 @@ LangGraph Supervisor
         |
 Research / Analysis / Task Agents
         |
-MCP Tools + Ollama
+MCP Tools + Groq / Ollama
         |
 Synthesis + Output Guardrails
         |
@@ -354,14 +354,14 @@ SQLite Persistent Memory
         {"Component": "Backend", "Technology": "FastAPI"},
         {"Component": "Orchestration", "Technology": "LangGraph"},
         {"Component": "Tools", "Technology": "MCP"},
-        {"Component": "LLM", "Technology": "Ollama Qwen3:4b"},
+        {"Component": "LLM", "Technology": "Groq / Ollama"},
         {"Component": "Database", "Technology": "SQLite"},
         {"Component": "Metrics", "Technology": "Prometheus"},
         {"Component": "Logging", "Technology": "Structlog"},
     ])
 
     st.subheader("Available MCP Tools")
-    st.code("calculate\ncurrent_datetime\nanalyze_numbers")
+    st.code("calculate\ncurrent_datetime\nanalyze_numbers\nweb_search\nget_weather\nget_flight_info\nsearch_hotels\nplan_trip")
 
 
 st.divider()

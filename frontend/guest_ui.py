@@ -81,8 +81,8 @@ def render_guest_workspace():
         a, b, c = st.columns(3)
 
         a.metric("AI Agents", 3)
-        b.metric("MCP Tools", 3)
-        c.metric("AI Model", "Qwen3:4B")
+        b.metric("MCP Tools", 8)
+        c.metric("LLM Providers", 2)
 
         st.divider()
 
@@ -187,7 +187,7 @@ def render_guest_workspace():
             "  ↓\n"
             "Research / Analysis / Task Agents\n"
             "  ↓\n"
-            "MCP + Ollama Qwen3:4b\n"
+            "MCP + Groq / Ollama\n"
             "  ↓\n"
             "Synthesis + Final Response",
             language="text",
