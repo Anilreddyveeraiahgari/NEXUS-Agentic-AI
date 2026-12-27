@@ -1,0 +1,54 @@
+services:
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - kuma_data:/app/data
+
+  docker-socket-proxy:
+    image: tecnativa/docker-socket-proxy:lts
+    restart: unless-stopped
+    environment:
+      CONTAINERS: "1"
+      INFO: "1"
+      EVENTS: "1"
+      PING: "1"
+      VERSION: "1"
+      POST: "0"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - logs_internal
+
+  dozzle:
+    image: amir20/dozzle:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9999:8080"
+    environment:
+      DOZZLE_REMOTE_HOST: tcp://docker-socket-proxy:2375
+      DOZZLE_FILTER: label=com.docker.compose.project=nexus
+      DOZZLE_AUTH_PROVIDER: simple
+      DOZZLE_ENABLE_ACTIONS: "false"
+      DOZZLE_ENABLE_SHELL: "false"
+      DOZZLE_ENABLE_MCP: "false"
+    volumes:
+      - dozzle_data:/data
+      - ./infra/monitoring/.private/users.yml:/data/users.yml:ro
+    depends_on:
+      - docker-socket-proxy
+    networks:
+      - logs_internal
+      - logs_ui
+
+networks:
+  logs_internal:
+    internal: true
+  logs_ui:
+
+volumes:
+  kuma_data:
+  dozzle_data:

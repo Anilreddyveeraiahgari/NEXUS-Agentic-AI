@@ -1,0 +1,81 @@
+name: nexus
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.backend
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      API_HOST: "0.0.0.0"
+      API_PORT: "8002"
+      OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+      DATABASE_URL: "sqlite+aiosqlite:////app/data/nexus.db"
+      CHECKPOINT_DB: "/app/data/checkpoints.db"
+
+    ports:
+      - "127.0.0.1:8002:8002"
+
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health/live', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.frontend
+
+    restart: unless-stopped
+
+    environment:
+      NEXUS_API_URL: "http://backend:8002"
+      NEXUS_PUBLIC_DEMO: "false"
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

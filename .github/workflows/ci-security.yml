@@ -1,0 +1,91 @@
+name: NEXUS CI and Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.30.1
+  TRIVY_IMAGE: aquasec/trivy:0.77.0
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Python syntax validation
+        run: |
+          python3 -m compileall -q app frontend mcp_servers scripts
+
+      - name: Gitleaks secret scanning
+        run: |
+          docker run --rm --network none \
+            -e GIT_CONFIG_COUNT=1 \
+            -e GIT_CONFIG_KEY_0=safe.directory \
+            -e GIT_CONFIG_VALUE_0=/repo \
+            -v "$PWD:/repo:ro" \
+            "$GITLEAKS_IMAGE" git /repo \
+            --redact --exit-code 1 --log-opts="--all"
+
+      - name: Trivy filesystem scanning
+        run: |
+          docker run --rm \
+            -v "$PWD:/scan:ro" \
+            "$TRIVY_IMAGE" fs \
+            --scanners vuln,misconfig \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 /scan
+
+      - name: Build backend
+        run: |
+          docker build -f Dockerfile.backend \
+            -t nexus-backend:ci .
+
+      - name: Build frontend
+        run: |
+          docker build -f infra/Dockerfile.frontend \
+            -t nexus-frontend:ci .
+
+      - name: Check Python dependencies
+        run: |
+          docker run --rm --network none \
+            --entrypoint python nexus-backend:ci -m pip check
+
+          docker run --rm --network none \
+            --entrypoint python nexus-frontend:ci -m pip check
+
+      - name: Trivy container image scanning
+        run: |
+          mkdir -p "$RUNNER_TEMP/images"
+
+          result=0
+
+          for image in nexus-backend nexus-frontend; do
+            docker save "$image:ci" \
+              -o "$RUNNER_TEMP/images/$image.tar"
+
+            docker run --rm \
+              -v "$RUNNER_TEMP/images:/scan:ro" \
+              "$TRIVY_IMAGE" image \
+              --input "/scan/$image.tar" \
+              --scanners vuln \
+              --severity HIGH,CRITICAL \
+              --exit-code 1 || result=1
+
+            rm "$RUNNER_TEMP/images/$image.tar"
+          done
+
+          exit "$result"

@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Testing and quality
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local storage
+data/
+logs/
+*.log
+*.db
+*.sqlite3
+
+# IDE and macOS
+.vscode/
+.idea/
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environment backups
+.venv-backup-*/
+
+.streamlit/secrets.toml
+
+# NEXUS private files
+.venv*/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+data/
+logs/
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+__pycache__/
+.pytest_cache/
+.DS_Store
+/infra/monitoring/.private/

@@ -1,0 +1,44 @@
+# AI and agent orchestration
+langgraph
+langchain
+langchain-core
+langchain-ollama
+langgraph-checkpoint-sqlite
+
+# Model Context Protocol
+mcp
+langchain-mcp-adapters
+
+# Backend and API
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+python-multipart
+httpx
+
+# Database and persistence
+sqlalchemy[asyncio]
+aiosqlite
+
+# Reliability and observability
+tenacity
+structlog
+prometheus-client
+
+# Frontend
+streamlit
+
+# Testing and code quality
+pytest
+pytest-asyncio
+pytest-cov
+ruff
+mypy
+pip-audit
+PyJWT
+argon2-cffi
+email-validator
+
+langchain-groq
